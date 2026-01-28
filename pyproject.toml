@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notebook-to-pipeline"
+version = "1.0.0"
+description = "Convert Jupyter, Databricks & Snowflake Notebooks to Production ML Pipelines"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Seraphine Renard" },
+]
+keywords = [
+    "jupyter",
+    "databricks",
+    "snowflake",
+    "notebook",
+    "pipeline",
+    "mlops",
+    "production",
+    "machine-learning",
+    "data-science",
+    "automation",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = [
+    "nbformat>=5.9",
+    "anthropic>=0.18",
+    "click>=8.1",
+    "rich>=13.0",
+    "jinja2>=3.1",
+    "black>=23.0",
+    "isort>=5.12",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+notebook-to-pipeline = "notebook_to_pipeline.cli:main"
+nb2pipe = "notebook_to_pipeline.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/seraphine-renard/notebook-to-pipeline"
+Repository = "https://github.com/seraphine-renard/notebook-to-pipeline"
+Issues = "https://github.com/seraphine-renard/notebook-to-pipeline/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notebook_to_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
